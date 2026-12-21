@@ -14,3 +14,7 @@ You can access the SQLite database directly using `sqlite3 app.db`. ALWAYS run `
 ## Memory
 
 Agent memory for this project. Use the `memory` skill before adding, changing, or removing entries.
+
+### This repository is a template, not a deployed app
+
+`maragudk/app` is an app template and isn't deployed anywhere, so changes need no deployment steps, secrets, or migration notes (Markus, 2026-12-21). An app created from the template inherits this file: there, delete this entry.

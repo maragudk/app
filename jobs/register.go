@@ -3,7 +3,7 @@ package jobs
 import (
 	"log/slog"
 
-	"maragu.dev/glue/email/postmark"
+	"maragu.dev/glue/email/lettermint"
 	"maragu.dev/glue/jobs"
 
 	"app/model"
@@ -11,7 +11,7 @@ import (
 
 type RegisterOpts struct {
 	Log    *slog.Logger
-	Sender *postmark.Sender
+	Sender *lettermint.Sender
 }
 
 // Register all available jobs with the given dependencies.

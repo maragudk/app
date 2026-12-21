@@ -8,7 +8,7 @@ import (
 
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/trace"
-	"maragu.dev/glue/email/postmark"
+	"maragu.dev/glue/email/lettermint"
 	"maragu.dev/glue/s3"
 
 	"app/model"
@@ -56,7 +56,7 @@ func NewFat(opts NewFatOptions) *Fat {
 // The wiring functions it calls are the list of what each operation actually depends on. A capability
 // that no operation wires yet is a parameter all the same, so the first operation to need one finds it
 // already plumbed: bucket and sender are waiting like that.
-func Setup(f *Fat, bucket *s3.Bucket, db *sqlite.Database, sender *postmark.Sender) {
+func Setup(f *Fat, bucket *s3.Bucket, db *sqlite.Database, sender *lettermint.Sender) {
 	GetUser(f, db)
 }
 
