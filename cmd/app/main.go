@@ -13,7 +13,7 @@ import (
 	"maragu.dev/glue/app"
 	"maragu.dev/glue/aws"
 	"maragu.dev/glue/email"
-	"maragu.dev/glue/email/postmark"
+	"maragu.dev/glue/email/lettermint"
 	gluehttp "maragu.dev/glue/http"
 	gluejobs "maragu.dev/glue/jobs"
 	"maragu.dev/glue/s3"
@@ -95,11 +95,11 @@ func start(ctx context.Context, log *slog.Logger, eg app.Goer) error {
 	_, serverPort, _ := net.SplitHostPort(address)
 	baseURL := env.GetStringOrDefault("BASE_URL", "http://localhost:"+serverPort)
 
-	sender := postmark.NewSender(postmark.NewSenderOptions{
+	sender := lettermint.NewSender(lettermint.NewSenderOptions{
 		AppName:                   env.GetStringOrDefault("APP_NAME", "App"),
 		BaseURL:                   baseURL,
 		Emails:                    email.GetTemplates(),
-		Key:                       env.GetStringOrDefault("POSTMARK_KEY", ""),
+		Key:                       env.GetStringOrDefault("LETTERMINT_KEY", ""),
 		Log:                       log.With("component", "email.Sender"),
 		ReplyToEmailAddress:       model.EmailAddress(env.GetStringOrDefault("REPLY_TO_EMAIL_ADDRESS", "support@example.com")),
 		ReplyToEmailName:          env.GetStringOrDefault("REPLY_TO_EMAIL_NAME", "Support"),
