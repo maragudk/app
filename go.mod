@@ -70,7 +70,7 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	maragu.dev/goqite v0.4.0 // indirect
 	maragu.dev/migrate v0.6.0 // indirect
-	maragu.dev/redo v0.0.0-20260318124806-c50351b59a1b // indirect
+	maragu.dev/redo v0.0.0-20261222132600-5a22ae592e3b // indirect
 )
 
 tool maragu.dev/redo
